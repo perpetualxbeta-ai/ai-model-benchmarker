@@ -85,6 +85,23 @@ Outputs go to `results/`:
 - `responses.jsonl` — raw model outputs, for Week 2 scoring
 - `SUMMARY.md` — findings report generated from the run (the only results file committed to git; dry runs write `SUMMARY.dry-run.md` instead)
 
+### Offline token estimate
+
+`estimate_tokens.py` compares token counts and list cost across every configured model without calling
+a provider. It uses each model family's own tokenizer, and `queries.kyc.json`, which holds 30 synthetic prompts
+exported from the [AML/KYC screening agent](https://github.com/perpetualxbeta-ai/AML_KYC_agentic_workflow).
+The latest estimate is in that repo's README under
+[Comparing models](https://github.com/perpetualxbeta-ai/AML_KYC_agentic_workflow#comparing-models).
+
+```bash
+npm install --prefix .tokenizers @lenml/tokenizer-gemma3 @lenml/tokenizer-llama3_2 @anthropic-ai/tokenizer
+python estimate_tokens.py
+```
+
+Llama counts use the exact vocabulary, Gemini uses Gemma 3's tokenizer as a close proxy, and Claude uses the
+Claude 2 tokenizer as a rough one. Output counts come from sample answers and leave out reasoning tokens. For
+measured numbers, run the same prompts live: `python benchmarker.py --queries queries.kyc.json`.
+
 Run the tests with `pytest`.
 
 ## Project Status
