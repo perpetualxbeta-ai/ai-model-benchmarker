@@ -48,6 +48,7 @@ Pin dependencies in `requirements.txt` (or `pyproject.toml`). Tests use `pytest`
 ```
 benchmarker.py     # CLI + orchestration: tier resolution, async runner, rich tables, CSV export
 metrics.py         # streamed request timing (TTFT, latency, throughput), token usage, cost math
+estimate_tokens.py # offline token/cost estimate with each family's own tokenizer (no API calls)
 report.py          # results/SUMMARY.md findings report, derived only from measured numbers
 queries.json       # 20 enterprise queries; `expected` blocks are reference data for Week 2 scoring
 config/models.yaml # model tiers, fallbacks, per-1M-token prices, billing mode, per-model params
